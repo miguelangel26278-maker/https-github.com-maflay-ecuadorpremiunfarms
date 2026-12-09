@@ -1,55 +1,500 @@
 <!DOCTYPE html>
-<html lang="es">
-
+<html lang="en">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Premium Farms S.A</title>
-    <link rel="stylesheet" href="/styles/styles.css">
-    <link rel="stylesheet" href="/styles/fonts.css">
-    <link rel="stylesheet" href="/components/header/header.css">
-    <link rel="stylesheet" href="/components/footer/footer.css">
-    <link rel="preconnect" href="https://fonts.googleapis.com">
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Great+Vibes&family=Italiana&display=swap" rel="stylesheet">
-    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css" />
-    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet"
-        integrity="sha384-QWTKZyjpPEjISv5WaRU9OFeRpok6YctnYmDr5pNlyT2bRjXh0JMhjY6hW+ALEwIH" crossorigin="anonymous">
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Ecuador Premium Farms LLC</title>
+<meta name="description" content="Golden yellow dragon fruit, bananas, cacao and shrimp from Ecuador for importers, retail chains and foodservice worldwide. Request a quote in English, Spanish or Chinese.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,500;9..144,650&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+/*
+VOICE: fresh, confident export brand talking to importers, retailers and foodservice buyers worldwide.
+IDEA: the printed case-end label on a produce box (origin, variety, pack, temperature).
+PICTURE: real farm photos plus a route map from Ecuador to the markets it serves.
+COLOUR and TYPE: logo colours: white, navy #23246b, gold #f2b705, red accent; Fraunces + Inter.
+LAYOUT: sticky header with languages, split hero, gold band, segments, origin, products, season, map, process, quote.
+*/
+:root{color-scheme:light dark;
+--bg:light-dark(#ffffff,#0d0f24);--ink:light-dark(#16173d,#eef0ff);--soft:light-dark(#4d4f73,#b9bce0);
+--navy:light-dark(#23246b,#1b1c52);--gold:#f2b705;--gold-ink:#3a2a00;--red:light-dark(#c8102e,#ff6b7f);
+--line:light-dark(#e3e4ef,#2a2d55);--card:light-dark(#f7f7fb,#15183a);--leaf:#5aa83a}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{scroll-behavior:smooth;scroll-padding-top:76px}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 Inter,"PingFang SC","Microsoft YaHei",system-ui,sans-serif;overflow-x:clip}
+img{display:block;max-width:100%}
+h1,h2,h3{font-family:Fraunces,Georgia,"Songti SC",serif;font-weight:650;line-height:1.08;margin:0;text-wrap:balance}
+h1{font-size:clamp(36px,5.2vw,60px)}
+h2{font-size:clamp(30px,3.6vw,44px)}
+h3{font-size:22px}
+p{margin:0}
+a{color:inherit}
+.wrap{max-width:1240px;margin:0 auto;padding-inline:max(5vw,16px)}
+.band{padding-block:clamp(48px,7vw,96px)}
+.kicker{font-weight:600;color:var(--red);font-size:15px;margin-bottom:12px}
+.lead{font-size:18px;color:var(--soft);max-width:60ch}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:48px;padding:0 22px;border-radius:999px;font-weight:600;text-decoration:none;border:2px solid transparent;cursor:pointer;font-size:16px;font-family:inherit;background:none;color:inherit}
+.btn-gold{background:var(--gold);color:var(--gold-ink)}
+.btn-gold:hover{filter:brightness(1.05)}
+.btn-line{border-color:currentColor}
+.btn-wa{background:#1f9d55;color:#fff}
+.btn:focus-visible,input:focus-visible,select:focus-visible,textarea:focus-visible,.langs button:focus-visible,summary:focus-visible{outline:3px solid var(--gold);outline-offset:2px}
+.note{background:var(--navy);color:#fff;font-size:13px;text-align:center;padding:6px 12px}
+header{position:sticky;top:0;z-index:20;background:color-mix(in srgb,var(--bg) 92%,transparent);backdrop-filter:blur(8px);border-bottom:1px solid var(--line)}
+.bar{display:flex;align-items:center;justify-content:space-between;gap:16px;min-height:72px}
+.logo{display:flex;align-items:center;gap:10px;text-decoration:none;flex:none}
+.logo img{height:46px;width:auto}
+.logo span{font-family:Fraunces,Georgia,serif;font-weight:650;font-size:19px;line-height:1.05}
+.logo small{display:block;font-family:Inter,sans-serif;font-weight:600;font-size:11px;color:var(--soft)}
+nav{display:flex;gap:22px;align-items:center}
+nav a{text-decoration:none;font-weight:500;color:var(--soft);white-space:nowrap}
+nav a:hover{color:var(--ink)}
+.langs{display:flex;border:1px solid var(--line);border-radius:999px;padding:3px}
+.langs button{font:inherit;font-size:13px;font-weight:600;border:0;background:none;color:var(--soft);border-radius:999px;min-height:34px;min-width:40px;padding:0 10px;cursor:pointer}
+.langs button[aria-pressed=true]{background:var(--navy);color:#fff}
+.hero{display:grid;grid-template-columns:1.05fr 1fr;gap:clamp(28px,5vw,72px);align-items:center;padding-block:clamp(36px,6vw,80px)}
+.hero p.lead{margin:20px 0 28px}
+.ctas{display:flex;gap:12px;flex-wrap:wrap}
+.facts{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px;margin-top:36px;border-top:1px solid var(--line);padding-top:22px}
+.facts b{display:block;font-family:Fraunces,serif;font-size:28px;line-height:1.1}
+.facts span{font-size:14px;color:var(--soft)}
+.collage{position:relative;aspect-ratio:4/4.4}
+.collage .a{position:absolute;right:0;top:0;width:72%;height:88%;object-fit:cover;border-radius:22px;box-shadow:0 24px 60px -24px rgba(20,20,60,.45)}
+.collage .b{position:absolute;left:0;bottom:0;width:52%;aspect-ratio:4/3;object-fit:cover;border-radius:18px;border:6px solid var(--bg);box-shadow:0 18px 40px -18px rgba(20,20,60,.5)}
+.stamp{position:absolute;left:6%;top:8%;background:var(--navy);color:#fff;border-radius:50%;width:118px;height:118px;display:grid;place-items:center;text-align:center;font-size:13px;line-height:1.25;font-weight:600;transform:rotate(-8deg);border:3px dashed var(--gold)}
+.stamp b{display:block;font-family:Fraunces,serif;font-size:20px;color:var(--gold)}
+.goldband{background:var(--gold);color:var(--gold-ink)}
+.goldband ul{list-style:none;margin:0 auto;padding-block:18px;display:flex;flex-wrap:wrap;gap:12px 36px;justify-content:space-between;font-weight:600}
+.goldband li::before{content:"";display:inline-block;width:8px;height:8px;border-radius:50%;background:#23246b;margin-right:10px;vertical-align:middle}
+.sec-head{display:flex;justify-content:space-between;align-items:end;gap:20px;flex-wrap:wrap;margin-bottom:36px}
+.who{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:20px}
+.who div{border:1px solid var(--line);border-radius:18px;padding:24px;background:var(--card)}
+.who svg{width:40px;height:40px;margin-bottom:14px}
+.who p{color:var(--soft);margin-top:8px}
+.origin{display:grid;grid-template-columns:minmax(0,.9fr) minmax(0,1.1fr);gap:clamp(28px,5vw,64px);align-items:center}
+.origin img{width:100%;aspect-ratio:4/5;object-fit:cover;border-radius:22px}
+.origin ul{margin:24px 0 0;padding:0;list-style:none;display:grid;gap:16px}
+.origin li{padding-left:28px;position:relative}
+.origin li::before{content:"";position:absolute;left:0;top:8px;width:14px;height:14px;border-radius:4px;background:var(--gold)}
+.origin li b{display:block}
+.products{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:20px}
+.label{background:var(--card);border:1px solid var(--line);border-radius:18px;overflow:hidden;display:flex;flex-direction:column}
+.label img{width:100%;aspect-ratio:4/3;object-fit:cover}
+.label .body{padding:18px 18px 20px;display:flex;flex-direction:column;gap:10px;flex:1}
+.label .tag{align-self:flex-start;font-size:12px;font-weight:600;background:var(--navy);color:#fff;border-radius:999px;padding:3px 10px}
+.label.star{grid-column:span 2;border:2px solid var(--gold)}
+.label.star .split{display:grid;grid-template-columns:1fr 1fr;flex:1}
+.label.star img{height:100%;aspect-ratio:auto}
+.label.wide{grid-column:span 2;background:var(--navy);color:#fff;border:0;justify-content:center}
+.label.wide .body{padding:28px;justify-content:center}
+.label.wide .sci{color:#c9cbf0}
+.label.wide .btn{color:#fff}
+.label .sci{font-style:italic;color:var(--soft);font-size:14px;margin-top:-6px}
+.spec{width:100%;border-collapse:collapse;font-size:14px;margin-top:auto}
+.spec td{padding:7px 0;border-top:1px dashed var(--line)}
+.spec td:last-child{text-align:right;font-weight:600;white-space:nowrap}
+.season{background:var(--navy);color:#fff}
+.season .lead{color:#c9cbf0}
+.months{display:grid;grid-template-columns:repeat(12,minmax(0,1fr));gap:6px;margin-top:32px}
+.m{border-radius:10px;padding:14px 4px;text-align:center;font-weight:600;font-size:14px}
+.m small{display:block;font-weight:500;font-size:11px;opacity:.85}
+.hi{background:var(--gold);color:var(--gold-ink)}.mo{background:#f7dc7a;color:#3a2a00}.lo{background:#3a3c86;color:#dfe0ff}
+.legend{display:flex;gap:22px;flex-wrap:wrap;margin-top:18px;font-size:14px;color:#dfe0ff}
+.legend i{display:inline-block;width:14px;height:14px;border-radius:4px;margin-right:8px;vertical-align:-2px}
+.mapwrap{display:grid;grid-template-columns:minmax(0,1.5fr) minmax(0,1fr);gap:clamp(24px,4vw,48px);align-items:center}
+.fig{position:relative;min-height:360px;background:var(--card);border:1px solid var(--line);border-radius:22px;overflow:hidden}
+.fig>svg{position:absolute;inset:0;width:100%;height:100%}
+.offices{display:grid;gap:12px}
+.office{border-left:4px solid var(--gold);padding:6px 0 6px 14px}
+.office b{display:block}.office span{color:var(--soft);font-size:14px}
+.steps{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:20px;counter-reset:s}
+.step{border-top:3px solid var(--gold);padding-top:16px}
+.step img{width:100%;aspect-ratio:4/3;object-fit:cover;border-radius:14px;margin-bottom:16px}
+.step h3{font-size:20px;margin-bottom:8px}
+.step h3::before{counter-increment:s;content:counter(s) ". ";color:var(--red)}
+.step p{color:var(--soft);font-size:15px}
+.quote{display:grid;grid-template-columns:minmax(0,.9fr) minmax(0,1.1fr);gap:clamp(28px,5vw,64px)}
+.gets{margin:22px 0 0;padding:0;list-style:none;display:grid;gap:10px}
+.gets li{padding-left:30px;position:relative}
+.gets li::before{content:"✓";position:absolute;left:0;top:0;width:22px;height:22px;border-radius:50%;background:var(--gold);color:var(--gold-ink);font-size:13px;font-weight:700;display:grid;place-items:center}
+.direct{display:flex;gap:10px;flex-wrap:wrap;margin-top:24px}
+.people{display:grid;gap:12px;margin-top:24px}
+.person{border:1px solid var(--line);border-radius:14px;padding:14px 16px;background:var(--card)}
+.person b{display:block}.person span{color:var(--soft);font-size:14px;display:block;overflow-wrap:anywhere}
+.person a{white-space:nowrap}
+.copybtn{font:inherit;font-size:13px;font-weight:600;border:1px solid var(--line);background:var(--bg);color:var(--ink);border-radius:999px;padding:4px 12px;margin-left:6px;cursor:pointer;min-height:32px}
+form{background:var(--card);border:1px solid var(--line);border-radius:22px;padding:clamp(20px,3vw,32px);display:grid;grid-template-columns:1fr 1fr;gap:16px;align-content:start}
+form h3{grid-column:1/-1;font-size:24px}
+label{display:grid;gap:6px;font-size:14px;font-weight:600}
+input,select,textarea{font:inherit;font-size:16px;color:var(--ink);background:var(--bg);border:1px solid var(--line);border-radius:12px;padding:12px 14px;min-height:48px;width:100%}
+textarea{min-height:100px;resize:vertical}
+.full{grid-column:1/-1}
+details.more{grid-column:1/-1;border-top:1px dashed var(--line);padding-top:12px}
+details.more summary{cursor:pointer;font-weight:600;color:var(--soft);min-height:32px;display:flex;align-items:center}
+details.more .grid{display:grid;grid-template-columns:1fr 1fr;gap:16px;margin-top:12px}
+.fine{grid-column:1/-1;font-size:13px;color:var(--soft)}
+.ok{grid-column:1/-1;display:none;background:light-dark(#eef8e8,#16301a);border:1px solid var(--leaf);border-radius:12px;padding:14px 16px;font-size:15px}
+.ok.show{display:block}
+footer{background:var(--navy);color:#dfe0ff;padding:48px 0 28px;font-size:15px}
+.foot{display:grid;grid-template-columns:1.3fr repeat(4,minmax(0,1fr));gap:24px}
+.foot img{height:70px;width:auto;background:#fff;border-radius:10px;padding:6px 10px}
+.foot h3{font-size:17px;color:#fff;margin-bottom:6px}
+.copy{border-top:1px solid #3a3c86;margin-top:32px;padding-top:18px;font-size:13px;color:#b3b5e6}
+.mbar{display:none}
+@media(max-width:1100px){nav a.hide{display:none}}
+@media(max-width:980px){.products{grid-template-columns:repeat(2,minmax(0,1fr))}.steps{grid-template-columns:repeat(2,minmax(0,1fr))}.foot{grid-template-columns:repeat(2,minmax(0,1fr))}.mapwrap{grid-template-columns:1fr}}
+@media(max-width:860px){nav a{display:none}}
+@media(max-width:760px){.hero,.origin,.quote,.who{grid-template-columns:1fr}.collage{max-width:520px;width:100%;margin:0 auto}.months{grid-template-columns:repeat(6,minmax(0,1fr))}nav .btn{display:none}
+.mbar{display:grid;grid-template-columns:1fr 1fr;gap:10px;position:fixed;left:0;right:0;bottom:0;z-index:30;padding:10px 84px calc(10px + env(safe-area-inset-bottom)) 12px;background:color-mix(in srgb,var(--bg) 94%,transparent);border-top:1px solid var(--line);backdrop-filter:blur(8px)}
+body{padding-bottom:72px}}
+@media(max-width:600px){.products,.steps{grid-template-columns:1fr}.label.star,.label.wide{grid-column:auto}.label.star .split{grid-template-columns:1fr}.label.star img{aspect-ratio:4/3}form,details.more .grid{grid-template-columns:1fr}.facts{grid-template-columns:1fr;gap:10px}.facts>div{display:flex;gap:12px;align-items:baseline}.facts b{font-size:22px;flex:none;width:7.2em}.stamp{width:96px;height:96px;font-size:11px}.stamp b{font-size:16px}.logo img{height:40px}.logo span{font-size:16px}.logo small{font-size:9px}.foot{grid-template-columns:1fr}.fig{min-height:0;aspect-ratio:5/3}}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+</style>
 </head>
-
 <body>
-    <div class="loader" id="loading">
-        <div class="loader-img">
-            <img src="/assets/logo_p_f.png" alt="Logo" />
-        </div>
-        <div class="progress-bar">
-            <div class="progress-fill"></div>
-        </div>
+<header>
+  <div class="wrap bar">
+    <a class="logo" href="#top" aria-label="Ecuador Premium Farms LLC"><img src="assets/mark.png" alt=""><span>Ecuador<small>PREMIUM FARMS LLC</small></span></a>
+    <nav aria-label="Main">
+      <a href="#products" data-i="nav1">Products</a>
+      <a href="#season" class="hide" data-i="nav2">Availability</a>
+      <a href="#markets" data-i="nav3">Markets</a>
+      <a href="#process" class="hide" data-i="nav4">How we ship</a>
+      <div class="langs" role="group" aria-label="Language"><button type="button" data-l="en" aria-pressed="true">EN</button><button type="button" data-l="es" aria-pressed="false">ES</button><button type="button" data-l="zh" aria-pressed="false">中文</button></div>
+      <a class="btn btn-gold" href="#quote" data-i="cta">Get a quote</a>
+    </nav>
+  </div>
+</header>
+
+<main id="top">
+<section class="wrap hero">
+  <div>
+    <p class="kicker" data-i="h-k">Grown in Palora, Ecuador · Offices in Miami, Bogotá and Hong Kong</p>
+    <h1 data-i="h1">Golden dragon fruit from Ecuador, for buyers worldwide.</h1>
+    <p class="lead" data-i="h-l">We supply importers, supermarket chains and foodservice distributors in the United States, Europe, Asia and the Middle East. Sweet yellow pitahaya, premium bananas and more, hand-selected and shipped under a controlled cold chain.</p>
+    <div class="ctas">
+      <a class="btn btn-gold" href="#quote" data-i="cta2">Get a quote in one business day</a>
+      <a class="btn btn-line" href="#products" data-i="cta3">See our products</a>
     </div>
-    <header id="main-header"></header>
+    <div class="facts">
+      <div><b data-i="f1b">40+ years</b><span data-i="f1">farming and exporting in Ecuador</span></div>
+      <div><b data-i="f2b">4 offices</b><span data-i="f2">Quito, Miami, Bogotá and Hong Kong</span></div>
+      <div><b data-i="f3b">Year-round</b><span data-i="f3">supply, peak from December to May</span></div>
+    </div>
+  </div>
+  <div class="collage">
+    <img class="a" src="assets/golden-box.jpg" alt="Yellow dragon fruit packed in an export box">
+    <img class="b" src="assets/hand.jpg" alt="A grower holding a ripe yellow dragon fruit">
+    <div class="stamp"><div><b>Palora</b><span data-i="stamp">Ecuador origin</span></div></div>
+  </div>
+</section>
 
-    <main class="main-content">
-        <div id="content-area">
-            <h1 class="type1-h1">Página de Inicio</h1>
-            <p class="type1-h1">Si no puede disponer de la información, se sugiere que refresque la pagina.</p>
+<section class="goldband" aria-label="Certifications and logistics">
+  <ul class="wrap">
+    <li data-i="g1">Global G.A.P. certified farming</li>
+    <li data-i="g2">BPA by Agrocalidad, Ecuador</li>
+    <li data-i="g3">China export permit</li>
+    <li data-i="g4">Cold chain from farm to port</li>
+  </ul>
+</section>
+
+<section class="band">
+  <div class="wrap">
+    <div class="sec-head"><div><p class="kicker" data-i="w-k">Who we serve</p><h2 data-i="w-h">A supply program for every kind of buyer.</h2></div></div>
+    <div class="who">
+      <div><svg viewBox="0 0 40 40" aria-hidden="true"><rect x="4" y="12" width="32" height="20" rx="3" fill="#23246b"/><rect x="8" y="16" width="5" height="12" fill="#f2b705"/><rect x="15" y="16" width="5" height="12" fill="#f2b705"/><rect x="22" y="16" width="5" height="12" fill="#f2b705"/><rect x="29" y="16" width="3" height="12" fill="#f2b705"/></svg><h3 data-i="w1h">Importers and wholesalers</h3><p data-i="w1">Weekly programs by sea or air, planned around our harvest calendar.</p></div>
+      <div><svg viewBox="0 0 40 40" aria-hidden="true"><path d="M6 10h4l4 16h16l4-11H12" fill="none" stroke="#23246b" stroke-width="3" stroke-linejoin="round"/><circle cx="16" cy="32" r="3" fill="#f2b705"/><circle cx="28" cy="32" r="3" fill="#f2b705"/></svg><h3 data-i="w2h">Supermarket chains</h3><p data-i="w2">Uniform, export-grade fruit with consistent packing for your shelves.</p></div>
+      <div><svg viewBox="0 0 40 40" aria-hidden="true"><circle cx="20" cy="22" r="13" fill="none" stroke="#23246b" stroke-width="3"/><circle cx="20" cy="22" r="6" fill="#f2b705"/><path d="M20 4v5" stroke="#c8102e" stroke-width="3" stroke-linecap="round"/></svg><h3 data-i="w3h">Foodservice and distributors</h3><p data-i="w3">A full exotic line: pitahaya, granadilla, naranjilla, soursop and more.</p></div>
+    </div>
+  </div>
+</section>
+
+<section class="band" id="origin" style="padding-top:0">
+  <div class="wrap origin">
+    <img src="assets/hero-farm.jpg" alt="Rows of yellow dragon fruit plants under a blue sky in Palora, Ecuador">
+    <div>
+      <p class="kicker" data-i="o-k">Our origin</p>
+      <h2 data-i="o-h">Sweetness that starts on the equator.</h2>
+      <p class="lead" style="margin-top:18px" data-i="o-l">We work the best microclimates of Palora, at the edge of the Ecuadorian Amazon, together with experienced local growers. Constant equatorial light and rich volcanic soils give our yellow dragon fruit its deep sweetness and firm, juicy texture.</p>
+      <ul>
+        <li><b data-i="o1h">Selected microclimates</b><span data-i="o1">Farms chosen for light, altitude and soil, so every box tastes the same.</span></li>
+        <li><b data-i="o2h">Strict food safety</b><span data-i="o2">Sanitary processes at every stage, from harvest to packing.</span></li>
+        <li><b data-i="o3h">Full traceability</b><span data-i="o3">Ultra premium quality with respect for the land we farm.</span></li>
+      </ul>
+    </div>
+  </div>
+</section>
+
+<section class="band" id="products" style="padding-top:0">
+  <div class="wrap">
+    <div class="sec-head">
+      <div><p class="kicker" data-i="p-k">What we ship</p><h2 data-i="p-h">Premium produce, packed for export.</h2></div>
+      <a class="btn btn-line" href="#quote" data-i="p-b">Ask for a price list</a>
+    </div>
+    <div class="products">
+      <article class="label star">
+        <div class="split">
+          <img src="assets/cut.jpg" alt="Yellow dragon fruit cut in half showing white flesh and black seeds">
+          <div class="body">
+            <span class="tag" data-i="p1t">Our signature</span>
+            <h3 data-i="p1h">Yellow Dragon Fruit</h3>
+            <p class="sci">Selenicereus megalanthus</p>
+            <p data-i="p1">The sweetest pitahaya variety: white, juicy flesh with tiny edible seeds. Spines are removed before packing.</p>
+            <table class="spec">
+              <tr><td data-i="s-or">Origin</td><td>Palora, Ecuador</td></tr>
+              <tr><td data-i="s-pk">Pack</td><td data-i="s-box">4.5 kg box</td></tr>
+              <tr><td data-i="s-tr">Transit</td><td>4–8 °C</td></tr>
+              <tr><td data-i="s-fr">Freight</td><td data-i="s-sa">Sea and air</td></tr>
+            </table>
+          </div>
         </div>
-    </main>
+      </article>
+      <article class="label">
+        <img src="assets/banana.jpg" alt="Bunches of yellow Cavendish bananas on the plant">
+        <div class="body">
+          <h3 data-i="p2h">Cavendish Bananas</h3>
+          <p class="sci" data-i="p2s">Grade AAA</p>
+          <p data-i="p2">Creamy, firm and sweet, with an even cylindrical shape.</p>
+          <table class="spec">
+            <tr><td data-i="s-sw">Sweetness</td><td>20–22 °Brix</td></tr>
+            <tr><td data-i="s-tr2">Transit</td><td>13–14 °C</td></tr>
+            <tr><td data-i="s-sl">Shelf life</td><td data-i="s-30">Up to 30 days</td></tr>
+          </table>
+        </div>
+      </article>
+      <article class="label">
+        <img src="assets/baby.jpg" alt="Green baby bananas">
+        <div class="body">
+          <h3 data-i="p3h">Baby Bananas and Plantains</h3>
+          <p class="sci" data-i="p3s">Premium Class A</p>
+          <p data-i="p3">Baby bananas, green plantains (barraganete) and red bananas.</p>
+          <table class="spec">
+            <tr><td data-i="s-bb">Baby banana</td><td>4.5 / 7.5 kg</td></tr>
+            <tr><td data-i="s-pl">Plantain</td><td>19.5 kg</td></tr>
+            <tr><td data-i="s-rb">Red banana</td><td>5.8 kg</td></tr>
+          </table>
+        </div>
+      </article>
+      <article class="label">
+        <img src="assets/cacao.jpg" alt="Cacao beans spilling from an open pod">
+        <div class="body">
+          <h3 data-i="p4h">Fine Aroma Cacao</h3>
+          <p class="sci">Theobroma cacao</p>
+          <p data-i="p4">Carefully fermented and dried beans with fruity, floral notes.</p>
+          <table class="spec">
+            <tr><td data-i="s-st">Storage</td><td data-i="s-65">Under 65% humidity</td></tr>
+            <tr><td data-i="s-fr2">Freight</td><td data-i="s-vs">Ventilated sea</td></tr>
+          </table>
+        </div>
+      </article>
+      <article class="label">
+        <img src="assets/shrimp.jpg" alt="Cooked shrimp">
+        <div class="body">
+          <h3 data-i="p5h">Ecuadorian Shrimp</h3>
+          <p class="sci">Penaeus vannamei</p>
+          <p data-i="p5">Firm, sweet and fully traceable from farm to buyer.</p>
+          <table class="spec">
+            <tr><td data-i="s-tr3">Transit</td><td>≤ −18 °C</td></tr>
+            <tr><td data-i="s-fr3">Freight</td><td data-i="s-sa2">Sea and air</td></tr>
+          </table>
+        </div>
+      </article>
+      <article class="label wide">
+        <div class="body">
+          <h3 data-i="p6h">More from Ecuador</h3>
+          <p class="sci" data-i="p6s">On request</p>
+          <p data-i="p6">Red dragon fruit, granadilla, pepino dulce, naranjilla, soursop, tree tomato, Hass avocado, ginger and taro.</p>
+          <a class="btn btn-line" href="#quote" style="margin-top:6px;align-self:flex-start" data-i="p6b">Ask us</a>
+        </div>
+      </article>
+    </div>
+  </div>
+</section>
 
-    <footer id="main-footer"></footer>
-    <script src="rutas.js"></script>
-    <script src="https://cdnjs.cloudflare.com/ajax/libs/crypto-js/4.1.1/crypto-js.min.js"></script>
-    <script src="https://cdn.jsdelivr.net/npm/xlsx/dist/xlsx.full.min.js"></script>
-    <script src="https://cdn.jsdelivr.net/npm/sweetalert2@11"></script>
-    <script src="https://code.jquery.com/jquery-3.6.0.min.js"></script>
-    <script src="//cdn.jsdelivr.net/npm/sweetalert2@11"></script>
-    <script src="https://cdn.jsdelivr.net/npm/gsap@3.13.0/dist/gsap.min.js"></script>
-    <script src="https://cdn.jsdelivr.net/npm/canvas-confetti@1.6.0/dist/confetti.browser.min.js"></script>
-    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"
-        integrity="sha384-YvpcrYf0tY3lHB60NNkmXc5s9fDVZLESaAA55NDzOxhy9GkcIdslK1eN7N6jIeHz"
-        crossorigin="anonymous"></script>
-    <script src="i18n.js"></script>
-    <script src="functions.js"></script>
+<section class="band season" id="season">
+  <div class="wrap">
+    <p class="kicker" style="color:var(--gold)" data-i="c-k">Availability</p>
+    <h2 data-i="c-h">Yellow dragon fruit, all year long.</h2>
+    <p class="lead" style="margin-top:14px" data-i="c-l">Plan your programs around our harvest. Peak volumes run from December through May.</p>
+    <div class="months" id="months"></div>
+    <div class="legend"><span><i class="hi"></i><span data-i="lg1">High season</span></span><span><i class="mo"></i><span data-i="lg2">Moderate season</span></span><span><i class="lo"></i><span data-i="lg3">Low season</span></span></div>
+  </div>
+</section>
 
+<section class="band" id="markets">
+  <div class="wrap">
+    <div class="sec-head"><div><p class="kicker" data-i="mk-k">Markets and offices</p><h2 data-i="mk-h">From Ecuador to your port.</h2></div></div>
+    <div class="mapwrap">
+      <div class="fig"><svg id="map" role="img" aria-label="Map of shipping routes from Ecuador to the United States, Europe, the Middle East and Asia"></svg></div>
+      <div class="offices">
+        <p class="lead" data-i="mk-l">We ship under the export protocols of each destination and follow every load from our offices.</p>
+        <div class="office"><b>Quito, Ecuador</b><span data-i="of1">Farms, packing and quality</span></div>
+        <div class="office"><b>Miami, United States</b><span data-i="of2">Sales and logistics for North America</span></div>
+        <div class="office"><b>Bogotá, Colombia</b><span data-i="of3">Regional office</span></div>
+        <div class="office"><b>Hong Kong, China</b><span data-i="of4">International commerce for Asia</span></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="band" id="process" style="padding-top:0">
+  <div class="wrap">
+    <div class="sec-head"><div><p class="kicker" data-i="r-k">How we ship</p><h2 data-i="r-h">From our farms to your dock.</h2></div></div>
+    <div class="steps">
+      <div class="step"><img src="assets/hand.jpg" alt="Ripe yellow dragon fruit held in a hand"><h3 data-i="r1h">Harvest at peak</h3><p data-i="r1">Fruit is picked by hand when color and sweetness are right.</p></div>
+      <div class="step"><img src="assets/packing.jpg" alt="Workers selecting and packing yellow dragon fruit"><h3 data-i="r2h">Select and pack</h3><p data-i="r2">Our team cleans, grades and packs every fruit in export boxes.</p></div>
+      <div class="step"><img style="object-position:50% 85%" src="assets/golden-box.jpg" alt="Packed export box of yellow dragon fruit"><h3 data-i="r3h">Cold chain</h3><p data-i="r3">Refrigerated containers keep the fruit fresh all the way to port.</p></div>
+      <div class="step"><img src="assets/aerial.jpg" alt="Aerial view of a farm in Ecuador"><h3 data-i="r4h">Delivered to you</h3><p data-i="r4">Our offices coordinate logistics and keep you updated on every load.</p></div>
+    </div>
+  </div>
+</section>
+
+<section class="band" id="quote" style="padding-top:0">
+  <div class="wrap quote">
+    <div>
+      <p class="kicker" data-i="q-k">Request a quote</p>
+      <h2 data-i="q-h">Let's build your fresh program.</h2>
+      <p class="lead" style="margin-top:16px" data-i="q-l">Our team answers within one business day. Your quote includes:</p>
+      <ul class="gets">
+        <li data-i="q1">Price per box for the Incoterm you need</li>
+        <li data-i="q2">Weekly volume we can commit</li>
+        <li data-i="q3">Shipping schedule and transit time to your port</li>
+        <li data-i="q4">Export documents for your market</li>
+      </ul>
+      <div class="direct">
+        <a class="btn btn-wa" href="https://wa.me/593999446448" target="_blank" rel="noopener" data-i="wa">Chat on WhatsApp</a>
+        <a class="btn btn-line" href="mailto:info@ecuadorpremiumfarms.com">info@ecuadorpremiumfarms.com</a>
+      </div>
+      <div class="people">
+        <div class="person"><b>Soyi Ma</b><span data-i="pp1">International Commerce · Hong Kong</span><span>+1 310 817 3973 · soyi@ecuadorpremiumfarms.com</span><span>WeChat: mahau5 <button type="button" class="copybtn" data-copy="mahau5" data-i="copy">Copy</button></span></div>
+        <div class="person"><b>Jimmy Wang</b><span data-i="pp2">Quality · Ecuador</span><span>+593 999 446 448 · jimmy@ecuadorpremiumfarms.com</span></div>
+      </div>
+    </div>
+    <form id="qf" novalidate>
+      <h3 data-i="fm-h">Tell us what you need</h3>
+      <label><span data-i="l1">Your name</span><input id="f-name" autocomplete="name" required></label>
+      <label><span data-i="l2">Work email</span><input id="f-mail" type="email" autocomplete="email" required></label>
+      <label><span data-i="l3">Company</span><input id="f-co" autocomplete="organization" required></label>
+      <label><span data-i="l4">Country</span><input id="f-ctry" autocomplete="country-name" required></label>
+      <label class="full"><span data-i="l5">Product</span><select id="f-prod"><option data-i="o-1">Yellow dragon fruit</option><option data-i="o-2">Cavendish bananas</option><option data-i="o-3">Baby bananas or plantains</option><option data-i="o-4">Cacao</option><option data-i="o-5">Shrimp</option><option data-i="o-6">Other exotic fruit</option></select></label>
+      <details class="more">
+        <summary data-i="more">Add volume and trade terms (optional)</summary>
+        <div class="grid">
+          <label><span data-i="l6">Estimated volume</span><input id="f-vol" data-ph="ph1" placeholder="e.g. 1 container per week"></label>
+          <label><span data-i="l7">Incoterm</span><select id="f-inc"><option>FOB</option><option>CFR</option><option>CIF</option><option>DAP / DDP</option><option data-i="o-ns">Not sure yet</option></select></label>
+          <label class="full"><span data-i="l8">Destination port or city</span><input id="f-dest" data-ph="ph2" placeholder="e.g. Rotterdam, Miami, Hong Kong"></label>
+          <label class="full"><span data-i="l9">Message</span><textarea id="f-msg" data-ph="ph3" placeholder="Pack, frequency, certifications you need..."></textarea></label>
+        </div>
+      </details>
+      <div class="full"><button class="btn btn-gold" type="submit" data-i="send">Send request</button></div>
+      <p class="fine" data-i="fine">We only use your details to prepare your quote.</p>
+      <p class="ok" id="ok" role="status"></p>
+    </form>
+  </div>
+</section>
+</main>
+
+<footer>
+  <div class="wrap foot">
+    <div><img src="assets/logo.png" alt="Ecuador Premium Farms LLC"><p style="margin-top:14px;max-width:34ch" data-i="ft">Premium produce from Ecuador for buyers around the world.</p></div>
+    <div><h3>Quito</h3><p>Calle Bracamoros N45-56 y El Telégrafo, Ecuador</p></div>
+    <div><h3>Miami</h3><p>150 SE 2nd Ave, Ste 404, Miami, FL 33131, USA</p></div>
+    <div><h3>Bogotá</h3><p>Centro Internacional Tequendama, Cra 10 # 27-27, local 153</p></div>
+    <div><h3>Hong Kong</h3><p>Flat A, 12/F, ZJ 300, 300 Lockhart Road</p></div>
+  </div>
+  <div class="wrap"><p class="copy" data-i="cp">© 2026 Ecuador Premium Farms LLC. All rights reserved.</p></div>
+</footer>
+
+<div class="mbar"><a class="btn btn-gold" href="#quote" data-i="cta4">Get a quote</a><a class="btn btn-wa" href="https://wa.me/593999446448" target="_blank" rel="noopener">WhatsApp</a></div>
+
+<script>
+{
+const T={
+es:{nav1:"Productos",nav2:"Disponibilidad",nav3:"Mercados",nav4:"Cómo enviamos",cta:"Cotizar","h-k":"Cultivada en Palora, Ecuador · Oficinas en Miami, Bogotá y Hong Kong",h1:"Pitahaya dorada de Ecuador para compradores de todo el mundo.","h-l":"Abastecemos a importadores, cadenas de supermercados y distribuidores de foodservice en Estados Unidos, Europa, Asia y Medio Oriente. Pitahaya amarilla dulce, bananas premium y más, seleccionadas a mano y enviadas con cadena de frío controlada.",cta2:"Cotiza en un día hábil",cta3:"Ver productos",f1b:"40+ años",f1:"cultivando y exportando en Ecuador",f2b:"4 oficinas",f2:"Quito, Miami, Bogotá y Hong Kong",f3b:"Todo el año",f3:"con pico de diciembre a mayo",stamp:"Origen Ecuador",g1:"Cultivo certificado Global G.A.P.",g2:"BPA de Agrocalidad, Ecuador",g3:"Permiso de exportación a China",g4:"Cadena de frío de la finca al puerto","w-k":"A quién atendemos","w-h":"Un programa de suministro para cada comprador.",w1h:"Importadores y mayoristas",w1:"Programas semanales por mar o aire, planificados según nuestro calendario de cosecha.",w2h:"Cadenas de supermercados",w2:"Fruta uniforme de calidad exportación, con empaque constante para tus perchas.",w3h:"Foodservice y distribuidores",w3:"Una línea exótica completa: pitahaya, granadilla, naranjilla, guanábana y más.","o-k":"Nuestro origen","o-h":"La dulzura nace en la línea ecuatorial.","o-l":"Trabajamos los mejores microclimas de Palora, a las puertas de la Amazonía ecuatoriana, junto a productores con experiencia. La luz ecuatorial constante y los suelos volcánicos dan a nuestra pitahaya su dulzura profunda y su textura firme y jugosa.",o1h:"Microclimas seleccionados",o1:"Fincas elegidas por luz, altura y suelo, para que cada caja sepa igual.",o2h:"Inocuidad estricta",o2:"Procesos sanitarios en cada etapa, de la cosecha al empaque.",o3h:"Trazabilidad total",o3:"Calidad ultra premium con respeto por la tierra que cultivamos.","p-k":"Lo que exportamos","p-h":"Productos premium, empacados para exportar.","p-b":"Pide la lista de precios",p1t:"Nuestro producto estrella",p1h:"Pitahaya amarilla",p1:"La variedad más dulce: pulpa blanca y jugosa con semillas comestibles. Las espinas se retiran antes de empacar.","s-or":"Origen","s-pk":"Empaque","s-box":"Caja de 4.5 kg","s-tr":"Transporte","s-fr":"Envío","s-sa":"Mar y aire",p2h:"Banana Cavendish",p2s:"Calidad AAA",p2:"Cremosa, firme y dulce, de forma cilíndrica uniforme.","s-sw":"Dulzor","s-tr2":"Transporte","s-sl":"Vida útil","s-30":"Hasta 30 días",p3h:"Baby banana y plátano",p3s:"Clase A premium",p3:"Baby banana, plátano verde barraganete y banano rojo.","s-bb":"Baby banana","s-pl":"Plátano","s-rb":"Banano rojo",p4h:"Cacao fino de aroma",p4:"Granos bien fermentados y secos, con notas frutales y florales.","s-st":"Almacenaje","s-65":"Humedad bajo 65%","s-fr2":"Envío","s-vs":"Marítimo ventilado",p5h:"Camarón ecuatoriano",p5:"Firme, dulce y con trazabilidad completa de la granja al comprador.","s-tr3":"Transporte","s-fr3":"Envío","s-sa2":"Mar y aire",p6h:"Más de Ecuador",p6s:"Bajo pedido",p6:"Pitahaya roja, granadilla, pepino dulce, naranjilla, guanábana, tomate de árbol, aguacate Hass, jengibre y taro.",p6b:"Consúltanos","c-k":"Disponibilidad","c-h":"Pitahaya amarilla todo el año.","c-l":"Planifica tus programas según nuestra cosecha. El mayor volumen va de diciembre a mayo.",lg1:"Temporada alta",lg2:"Temporada media",lg3:"Temporada baja","mk-k":"Mercados y oficinas","mk-h":"De Ecuador a tu puerto.","mk-l":"Enviamos con los protocolos de exportación de cada destino y seguimos cada carga desde nuestras oficinas.",of1:"Fincas, empaque y calidad",of2:"Ventas y logística para Norteamérica",of3:"Oficina regional",of4:"Comercio internacional para Asia","r-k":"Cómo enviamos","r-h":"De nuestras fincas a tu bodega.",r1h:"Cosecha en su punto",r1:"La fruta se cosecha a mano cuando el color y el dulzor son los correctos.",r2h:"Selección y empaque",r2:"Nuestro equipo limpia, clasifica y empaca cada fruta en cajas de exportación.",r3h:"Cadena de frío",r3:"Contenedores refrigerados mantienen la fruta fresca hasta el puerto.",r4h:"Entrega",r4:"Nuestras oficinas coordinan la logística y te informan de cada carga.","q-k":"Solicita una cotización","q-h":"Armemos tu programa de fruta fresca.","q-l":"Respondemos en un día hábil. Tu cotización incluye:",q1:"Precio por caja según el Incoterm que necesites",q2:"Volumen semanal que podemos comprometer",q3:"Calendario de envíos y tiempo de tránsito a tu puerto",q4:"Documentos de exportación para tu mercado",wa:"Escríbenos por WhatsApp",pp1:"Comercio internacional · Hong Kong",pp2:"Calidad · Ecuador",copy:"Copiar","fm-h":"Cuéntanos qué necesitas",l1:"Tu nombre",l2:"Correo de trabajo",l3:"Empresa",l4:"País",l5:"Producto","o-1":"Pitahaya amarilla","o-2":"Banana Cavendish","o-3":"Baby banana o plátano","o-4":"Cacao","o-5":"Camarón","o-6":"Otra fruta exótica",more:"Agregar volumen y condiciones (opcional)",l6:"Volumen estimado",l7:"Incoterm","o-ns":"Aún no sé",l8:"Puerto o ciudad de destino",l9:"Mensaje",send:"Enviar solicitud",fine:"Solo usamos tus datos para preparar tu cotización.",ft:"Productos premium de Ecuador para compradores de todo el mundo.",cp:"© 2026 Ecuador Premium Farms LLC. Todos los derechos reservados.",cta4:"Cotizar",ph1:"ej. 1 contenedor por semana",ph2:"ej. Rotterdam, Miami, Hong Kong",ph3:"Empaque, frecuencia, certificaciones que necesitas..."},
+zh:{nav1:"产品",nav2:"供应期",nav3:"市场",nav4:"运输流程",cta:"询价","h-k":"产自厄瓜多尔帕洛拉 · 办事处位于迈阿密、波哥大和香港",h1:"厄瓜多尔金色火龙果，供应全球采购商。","h-l":"我们为美国、欧洲、亚洲和中东的进口商、连锁超市和餐饮分销商供货。香甜的黄色火龙果、优质香蕉及更多产品，人工精选，全程冷链运输。",cta2:"一个工作日内报价",cta3:"查看产品",f1b:"40余年",f1:"在厄瓜多尔种植与出口",f2b:"4个办事处",f2:"基多、迈阿密、波哥大和香港",f3b:"全年供应",f3:"12月至5月为旺季",stamp:"厄瓜多尔原产",g1:"Global G.A.P. 认证种植",g2:"厄瓜多尔 Agrocalidad BPA 认证",g3:"中国出口许可",g4:"从农场到港口全程冷链","w-k":"服务对象","w-h":"为每一类采购商提供供应方案。",w1h:"进口商和批发商",w1:"按采收日历安排每周海运或空运计划。",w2h:"连锁超市",w2:"出口级品质统一，包装稳定，适合上架。",w3h:"餐饮及分销商",w3:"完整的热带水果系列：火龙果、甜百香果、露露果、刺果番荔枝等。","o-k":"我们的产地","o-h":"赤道孕育的甜美。","o-l":"我们与经验丰富的当地果农合作，精选亚马逊边缘帕洛拉地区的最佳小气候。充足的赤道阳光和肥沃的火山土壤，使我们的黄色火龙果甜度高、口感紧实多汁。",o1h:"精选小气候",o1:"按光照、海拔和土壤挑选农场，保证每箱品质一致。",o2h:"严格的食品安全",o2:"从采收到包装，每个环节都执行卫生规程。",o3h:"全程可追溯",o3:"超高品质，同时尊重我们耕种的土地。","p-k":"出口产品","p-h":"优质农产品，出口级包装。","p-b":"索取价格表",p1t:"招牌产品",p1h:"黄色火龙果",p1:"最甜的火龙果品种：白色多汁果肉，籽可食用。包装前去除果刺。","s-or":"产地","s-pk":"包装","s-box":"4.5公斤/箱","s-tr":"运输温度","s-fr":"运输方式","s-sa":"海运和空运",p2h:"卡文迪什香蕉",p2s:"AAA级",p2:"绵软、紧实、香甜，外形均匀。","s-sw":"甜度","s-tr2":"运输温度","s-sl":"货架期","s-30":"最长30天",p3h:"小香蕉和大蕉",p3s:"A级优质",p3:"小香蕉、青大蕉和红香蕉。","s-bb":"小香蕉","s-pl":"大蕉","s-rb":"红香蕉",p4h:"精品香型可可",p4:"精心发酵和干燥的可可豆，带有果香和花香。","s-st":"储存","s-65":"湿度低于65%","s-fr2":"运输方式","s-vs":"通风海运",p5h:"厄瓜多尔白虾",p5:"肉质紧实鲜甜，从养殖场到买家全程可追溯。","s-tr3":"运输温度","s-fr3":"运输方式","s-sa2":"海运和空运",p6h:"更多厄瓜多尔产品",p6s:"按需供应",p6:"红火龙果、甜百香果、香瓜茄、露露果、刺果番荔枝、树番茄、哈斯牛油果、生姜和芋头。",p6b:"联系我们","c-k":"供应期","c-h":"黄色火龙果全年供应。","c-l":"请根据我们的采收期安排采购计划。12月至5月供应量最大。",lg1:"旺季",lg2:"平季",lg3:"淡季","mk-k":"市场与办事处","mk-h":"从厄瓜多尔到您的港口。","mk-l":"我们按照各目的地的出口规程发货，并由各办事处跟踪每一批货物。",of1:"农场、包装与品控",of2:"北美销售与物流",of3:"区域办事处",of4:"亚洲国际贸易","r-k":"运输流程","r-h":"从我们的农场到您的仓库。",r1h:"适时采收",r1:"在颜色和甜度最佳时人工采摘。",r2h:"分选与包装",r2:"团队对每个果实进行清洁、分级并装入出口箱。",r3h:"全程冷链",r3:"冷藏集装箱保证水果新鲜抵达港口。",r4h:"送达",r4:"各办事处协调物流，随时告知每批货物的进展。","q-k":"申请报价","q-h":"一起制定您的鲜果采购计划。","q-l":"我们会在一个工作日内回复。报价包括：",q1:"按您所需贸易术语的每箱价格",q2:"我们可承诺的每周供应量",q3:"船期及到您港口的运输时间",q4:"您所在市场所需的出口单证",wa:"WhatsApp 联系",pp1:"国际贸易 · 香港",pp2:"品控 · 厄瓜多尔",copy:"复制","fm-h":"告诉我们您的需求",l1:"姓名",l2:"工作邮箱",l3:"公司",l4:"国家",l5:"产品","o-1":"黄色火龙果","o-2":"卡文迪什香蕉","o-3":"小香蕉或大蕉","o-4":"可可","o-5":"白虾","o-6":"其他热带水果",more:"添加数量和贸易条款（可选）",l6:"预计数量",l7:"贸易术语","o-ns":"尚未确定",l8:"目的港或城市",l9:"留言",send:"提交询价",fine:"您的信息仅用于准备报价。",ft:"来自厄瓜多尔的优质农产品，供应全球采购商。",cp:"© 2026 Ecuador Premium Farms LLC。保留所有权利。",cta4:"询价",ph1:"例如：每周1个集装箱",ph2:"例如：鹿特丹、迈阿密、香港",ph3:"包装、频次、所需认证……"}
+};
+const EN={};
+document.querySelectorAll('[data-i]').forEach(e=>{EN[e.dataset.i]=e.textContent});
+document.querySelectorAll('[data-ph]').forEach(e=>{EN[e.dataset.ph]=e.placeholder});
+T.en=EN;
+const M={en:['Jan','Feb','Mar','Apr','May','Jun','Jul','Aug','Sep','Oct','Nov','Dec'],es:['Ene','Feb','Mar','Abr','May','Jun','Jul','Ago','Sep','Oct','Nov','Dic'],zh:['1月','2月','3月','4月','5月','6月','7月','8月','9月','10月','11月','12月']};
+const N={en:{hi:'High',mo:'Moderate',lo:'Low'},es:{hi:'Alta',mo:'Media',lo:'Baja'},zh:{hi:'旺季',mo:'平季',lo:'淡季'}};
+const S=['hi','hi','hi','hi','hi','lo','lo','lo','mo','mo','mo','hi'];
+let lang='en';
+const months=document.getElementById('months');
+function renderMonths(){months.innerHTML=M[lang].map((m,i)=>`<div class="m ${S[i]}">${m}<small>${N[lang][S[i]]}</small></div>`).join('')}
+function setLang(l){
+  lang=T[l]?l:'en';const d=T[lang];
+  document.querySelectorAll('[data-i]').forEach(e=>{const v=d[e.dataset.i];if(v!=null)e.textContent=v});
+  document.querySelectorAll('[data-ph]').forEach(e=>{const v=d[e.dataset.ph];if(v!=null)e.placeholder=v});
+  document.querySelectorAll('.langs button').forEach(b=>b.setAttribute('aria-pressed',String(b.dataset.l===lang)));
+  document.documentElement.lang=lang==='zh'?'zh-Hans':lang;
+  renderMonths();drawMap();
+  try{localStorage.setItem('epf-lang',lang)}catch(e){}
+}
+document.querySelectorAll('.langs button').forEach(b=>b.addEventListener('click',()=>setLang(b.dataset.l)));
+
+const svg=document.getElementById('map');
+const PL={en:{ec:'Ecuador',us:'United States',eu:'Europe',me:'Middle East',as:'China and Asia'},es:{ec:'Ecuador',us:'Estados Unidos',eu:'Europa',me:'Medio Oriente',as:'China y Asia'},zh:{ec:'厄瓜多尔',us:'美国',eu:'欧洲',me:'中东',as:'中国及亚洲'}};
+const P=[['ec',-78.5,-1.5],['us',-80.2,25.8],['eu',4.5,51.9],['me',55.3,25.2],['as',114.2,22.3]];
+const LAND=[
+[-168,66,-162,70,-140,70,-125,72,-95,72,-80,73,-62,66,-56,52,-66,45,-70,42,-76,35,-81,31,-80,25,-82,27,-84,30,-90,29.5,-97,27,-97,22,-94,18.5,-90,21,-87,21,-88,16,-84,15,-83,10,-79,9,-77.5,8,-80,7.5,-83,8.5,-86,12,-92,14.5,-96,15.7,-105,20,-106,23,-110,24,-112,29,-115,30,-117,33,-121,35,-124,40,-124,46,-125,49,-131,55,-140,60,-150,60,-158,57,-165,60],
+[-55,60,-45,60,-20,70,-20,82,-60,82,-73,78,-55,68],
+[-77.5,8,-72,12,-62,10.5,-52,5,-50,0,-44,-2.5,-35,-5,-35,-9,-39,-15,-41,-22,-48,-26,-53,-34,-58,-38,-62,-41,-65,-45,-68,-50,-69,-55,-74,-52,-75,-46,-73,-38,-71,-30,-70,-18,-76,-14,-81,-6,-80,-2,-80,1,-78,2.5,-77,7],
+[-9,37,-9,43,-2,43.5,-1.5,46.5,-4.7,48.4,1.5,50.9,4.5,52,8.5,54,8.5,57,5,58,5,62,14,67,20,70,28,71,40,67,44,68,60,69,70,73,80,73,100,77,115,74,140,72,160,70,180,69,180,65,170,60,163,57,156,51,156,57,150,59,142,59,137,54,141,48,133,43,129,41,129,35,126,35,126,38,122,40,118,39,122,37,119,35,121,31,122,29,117,24,110,21,108,21.5,106,19,109,12,105,9,103,10.5,100,13.5,99.5,10,101,6.5,103.5,1.5,101,2.5,98.5,8,98,16,94,16.5,92,22,87,21.5,80,15.5,80,10,77.5,8,73,17,72.6,21,68,23.5,66.5,25.5,61.5,25,57,26,56,27,51,28,48,30,50,26.5,51.5,24,56.4,26.4,58.5,23.6,59.8,22.4,57,18.5,52,16,45,13,43,13,39,21,35,28,34.5,29.5,34,31,35,33.5,36,36,30,36.5,27,37,26,40.5,24,38,22.5,36.5,21,38.5,19.5,41.5,16,43.5,13,45.6,12.4,44.2,16,41.5,18.5,40,16,38,15.6,40,12,41.8,10,44,7,43.7,3,43.3,3.2,41.9,0.5,40.5,-0.5,38,-2,36.7,-5.6,36],
+[-17,21,-17,14.7,-15,11,-13,8,-8,4.5,-4,5,2,6.3,9,4,9.8,1,12,-5,13.5,-11,11.8,-17,14.5,-23,16.5,-28.6,18.5,-34.3,20,-34.8,26,-34,32.5,-28.5,33,-25.5,35.5,-24,35,-20,40.5,-15.5,40.5,-10.5,39.3,-6.5,40,-3,44,1.5,51,10.5,51.2,11.8,43.5,11.5,39.5,15.5,37.5,18.5,35.5,23.5,33.5,28,32.5,30,29,30.9,25,31.7,20,30.8,19.5,30.3,15.5,31.5,11,33,10.5,36.8,9.5,37.3,3,36.8,-1.5,35.2,-6,35.8,-9.8,30.5,-13,27.5],
+[44,-25,47,-25,50.5,-15.5,49.5,-12,44,-17],
+[114,-22,114,-26,115,-34,118,-35,124,-33.8,131,-31.5,135,-34.8,138,-35,140,-38,146,-39,150,-37.5,153.5,-28,153,-25,146,-19,142.5,-10.7,141.5,-13,141,-17,136,-15.5,137,-12,131,-11.3,129.5,-15,126,-14,122,-17.5],
+[95,5.5,98,4,104,-1,106,-6,102,-4,95,4],
+[109,1.5,117,7,119,5,117,1,116,-4,111,-3,109,-1],
+[105,-6.5,114.5,-7,114.5,-8.5,106,-7.5],
+[131,-1,141,-2.6,150.5,-10.5,141,-9,138,-8,132.5,-4],
+[120,18.5,122.5,18.5,124,13,126.5,7,125,6,122,7,120,14],
+[130,31,131.5,34,135,34,140,35,141.5,40,141,45.5,145,44,142,41,141,38,139.5,34.8,136,33.5,131,31],
+[-5.7,50,1.5,51,1.7,52.8,-0.2,54,-1.5,55.5,-2,57.5,-3,58.7,-5,58.6,-6.2,56.5,-5,55,-3,54,-4.8,52.5,-5.3,51.7,-3,51.4],
+[-6,52,-6,54.8,-8,55.2,-10,54,-10,51.7],
+[-24,65.5,-14,66,-13.5,65,-18,63.4,-22.5,63.9],
+[-85,21.8,-74,20,-77,20.8,-82,23]];
+function isLand(lo,la){let c=false;for(const p of LAND){for(let i=0,j=p.length-2;i<p.length;j=i,i+=2){const xi=p[i],yi=p[i+1],xj=p[j],yj=p[j+1];if(((yi>la)!==(yj>la))&&(lo<(xj-xi)*(la-yi)/(yj-yi)+xi))c=!c;}}return c;}
+const ARC={us:.05,eu:.2,me:.08,as:.27};
+const LBL={us:['middle',0,-14],eu:['start',12,-6],me:['middle',0,26],as:['end',-4,-16]};
+function drawMap(){
+  const W=svg.clientWidth,H=svg.clientHeight;if(!W||!H)return;
+  const s=Math.min(W/250,H/120),lonC=7,latC=14;
+  const X=l=>W/2+(l-lonC)*s, Y=l=>H/2-(l-latC)*s;
+  let dots='';const step=W<520?6:8;
+  for(let x=step/2;x<W;x+=step)for(let y=step/2;y<H;y+=step){if(isLand(lonC+(x-W/2)/s,latC-(y-H/2)/s))dots+=`<circle cx="${x.toFixed(1)}" cy="${y.toFixed(1)}" r="${W<520?1.5:1.8}"/>`;}
+  const ex=X(P[0][1]),ey=Y(P[0][2]);
+  let arcs='',pins='';
+  P.slice(1).forEach(([k,lo,la],i)=>{const tx=X(lo),ty=Y(la);const mx=(ex+tx)/2,my=Math.min(ey,ty)-H*ARC[k];
+    arcs+=`<path d="M${ex.toFixed(1)},${ey.toFixed(1)} Q${mx.toFixed(1)},${my.toFixed(1)} ${tx.toFixed(1)},${ty.toFixed(1)}" fill="none" stroke="#e0a800" stroke-width="2.5" stroke-dasharray="6 6" stroke-linecap="round"/>`;
+    const [a,dx,dy]=LBL[k];
+    pins+=`<circle cx="${tx.toFixed(1)}" cy="${ty.toFixed(1)}" r="6" fill="#23246b" stroke="#fff" stroke-width="2"/><text x="${(tx+dx).toFixed(1)}" y="${(ty+dy).toFixed(1)}" text-anchor="${a}">${PL[lang][k]}</text>`;});
+  pins+=`<circle cx="${ex.toFixed(1)}" cy="${ey.toFixed(1)}" r="10" fill="#c8102e" stroke="#fff" stroke-width="3"/><text x="${(ex+15).toFixed(1)}" y="${(ey+5).toFixed(1)}" font-weight="700">${PL[lang].ec}</text>`;
+  const fs=W<520?11:14;
+  svg.innerHTML=`<g fill="#23246b" opacity=".2">${dots}</g>${arcs}<g font-size="${fs}" font-weight="600" fill="currentColor" style="paint-order:stroke;stroke:var(--card);stroke-width:4px;stroke-linejoin:round">${pins}</g>`;
+}
+const ro=new ResizeObserver(drawMap);ro.observe(svg);
+
+document.querySelectorAll('.copybtn').forEach(b=>b.addEventListener('click',async()=>{try{await navigator.clipboard.writeText(b.dataset.copy);b.textContent='✓'}catch(e){b.textContent=b.dataset.copy}}));
+
+const f=document.getElementById('qf'),ok=document.getElementById('ok');
+const MSG={en:['Please fill in your name, work email, company and country.','Thanks! Your email app will open with your request ready to send. If it does not, write to info@ecuadorpremiumfarms.com or chat with Jimmy.'],es:['Completa tu nombre, correo de trabajo, empresa y país.','¡Gracias! Se abrirá tu correo con la solicitud lista para enviar. Si no se abre, escríbenos a info@ecuadorpremiumfarms.com o habla con Jimmy en el chat.'],zh:['请填写姓名、工作邮箱、公司和国家。','谢谢！您的邮件应用将打开，询价内容已填好，直接发送即可。如未打开，请发邮件至 info@ecuadorpremiumfarms.com 或在聊天中联系 Jimmy。']};
+const val=id=>{const el=document.getElementById(id);return el.tagName==='SELECT'?el.options[el.selectedIndex].text:el.value.trim()};
+f.addEventListener('submit',e=>{e.preventDefault();
+  const miss=['f-name','f-mail','f-co','f-ctry'].map(id=>document.getElementById(id)).filter(x=>!x.value.trim());
+  ok.textContent=MSG[lang][miss.length?0:1];ok.classList.add('show');
+  if(miss.length){miss[0].focus();return;}
+  const body=['Name: '+val('f-name'),'Work email: '+val('f-mail'),'Company: '+val('f-co'),'Country: '+val('f-ctry'),'Product: '+val('f-prod'),'Volume: '+val('f-vol'),'Incoterm: '+val('f-inc'),'Destination: '+val('f-dest'),'Language: '+lang,'','Message:',val('f-msg')].join('\n');
+  location.href='mailto:info@ecuadorpremiumfarms.com?subject='+encodeURIComponent('Quote request - '+val('f-co'))+'&body='+encodeURIComponent(body);});
+
+let saved=null;try{saved=localStorage.getItem('epf-lang')}catch(e){}
+setLang(saved||'en');
+}
+</script>
+<!-- Chat web de Jimmy (Murfi, cuenta Ecuador Premium Farms) -->
+<script src="https://panel.murfigrowth.com/api/webchat/widget" data-key="wc_755494717ec17205c1e0ea69871a96cf" async></script>
 </body>
-
 </html>
